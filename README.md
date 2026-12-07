@@ -10,7 +10,7 @@ Justin's recipe archive — browse, filter, nutrition estimates, dashboard chart
 - Vite + React + TypeScript + React Router
 - Recharts
 - Data (mirrored in `public/data/` and `src/data/`):
-  - `recipes.json` — archive recipes + samples
+  - `recipes.json`, `recipes-extra1.json` … `recipes-extra4.json` — archive recipes + samples (merged by slug in `src/utils/recipes.ts`)
   - `techniques.json` — cooking techniques library
   - `recommendations.json` — recommendation feed (optional)
 
@@ -50,5 +50,8 @@ Synced from the markdown library (`recipes/library/*.md`). Includes:
 No spice · high protein · lower carb/cal · stevia / monk fruit / 0-sugar syrup · pasta, chicken, noodles · Japanese/Asian-inspired
 
 ## Archive sync
+
+The markdown archive (`library/`, `wishlist/`, `tried/`, `INDEX.md`) is mirrored under `recipes/` in this repo. The site itself reads the JSON files above; new recipes without a photo use `images/recipes/placeholder.svg`.
+
 
 Markdown source of truth lives in the local `recipes/` library. Re-sync into `recipes.json` when new entries are recipeized.

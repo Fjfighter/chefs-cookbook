@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="Recipe photo coming soon">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e7d0"/>
+      <stop offset="1" stop-color="#e9c9a0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <g fill="none" stroke="#a9794a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.75">
+    <ellipse cx="400" cy="270" rx="130" ry="38"/>
+    <path d="M270 270c0 80 58 120 130 120s130-40 130-120"/>
+    <path d="M345 200c-14-22 14-34 0-58M400 190c-14-22 14-34 0-58M455 200c-14-22 14-34 0-58"/>
+  </g>
+  <text x="400" y="450" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#8a6038">Photo coming soon</text>
+</svg>
