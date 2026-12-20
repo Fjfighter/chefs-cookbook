@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
+import PantryPage from './pages/PantryPage';
 import AboutPage from './pages/AboutPage';
 import BrowsePage from './pages/BrowsePage';
 import DashboardPage from './pages/DashboardPage';
@@ -15,6 +16,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<BrowsePage />} />
           <Route path="recipe/:slug" element={<RecipeDetailPage />} />
+          <Route path="pantry" element={<PantryPage />} />
           <Route path="techniques" element={<TechniquesPage />} />
           <Route path="techniques/:id" element={<TechniqueDetailPage />} />
           <Route path="recommendations" element={<RecommendationsPage />} />

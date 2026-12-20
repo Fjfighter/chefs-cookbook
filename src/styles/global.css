@@ -712,3 +712,67 @@ main { flex: 1; padding: 1.75rem 0 3rem; }
   .nav-links.open { display: flex; }
   .brand-text p { display: none; }
 }
+
+/* ——— Pantry & Shopping List ——— */
+.pantry-tabs { margin: 1.25rem 0; }
+.pantry-cat { margin-bottom: 1rem; }
+.pantry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 0.4rem 1rem;
+}
+.pantry-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.pantry-item:hover { background: var(--bg-card-hover); }
+.pantry-item.have { background: var(--sage-soft); border-color: rgba(143, 188, 143, 0.3); }
+.pantry-item input, .shop-list input { accent-color: var(--sage); width: 1.05rem; height: 1.05rem; }
+.pantry-name { flex: 1; }
+.pantry-count {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border-radius: 999px;
+  padding: 0.05rem 0.5rem;
+}
+.pantry-hint { color: var(--text-muted); font-size: 0.85rem; margin: 0.4rem 0 0.8rem; }
+.pantry-cols {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.shop-list { list-style: none; padding: 0; margin: 0; counter-reset: shop; }
+.shop-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.shop-list li label { display: flex; align-items: center; gap: 0.55rem; flex: 1; cursor: pointer; }
+.shop-list li.in-cart .pantry-name { color: var(--accent-strong); }
+.shop-meta { display: flex; gap: 0.5rem; font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; }
+.shop-meta strong { color: var(--sage); font-weight: 600; }
+.pill-sm { padding: 0.15rem 0.55rem; font-size: 0.75rem; }
+.cart-list, .cook-list { list-style: none; padding: 0; margin: 0; }
+.cart-list li, .cook-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.cook-list li { flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+.cook-list .missing { color: var(--gold); font-size: 0.8rem; }
+.pantry-actions { display: flex; gap: 0.5rem; margin-top: 0.8rem; flex-wrap: wrap; }
+@media (max-width: 860px) {
+  .pantry-cols { grid-template-columns: 1fr; }
+}

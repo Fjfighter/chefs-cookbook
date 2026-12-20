@@ -32,6 +32,11 @@ export default function Layout() {
               </NavLink>
             </li>
             <li>
+              <NavLink to="/pantry" onClick={() => setOpen(false)}>
+                Pantry &amp; List
+              </NavLink>
+            </li>
+            <li>
               <NavLink to="/techniques" onClick={() => setOpen(false)}>
                 Techniques
               </NavLink>
