@@ -25,9 +25,12 @@ function itemsIn(text: string): string[] {
 export function needsForLine(line: string): IngredientNeed[] {
   if (SKIP_RE.test(line)) return [];
   // Drop trailing notes after an em dash so "replaces X" mentions don't count as needs.
-  const main = line.split(/\s[—–]\s|\s-\s/)[0];
+  const main = line
+    .split(/\s[—–]\s|\s-\s/)[0]
+    // Drop explanatory sentences about replaced ingredients or alternatives.
+    .split(/\.\s+(?=(?:swapped (?:from|in for)|replaces|reduced from|cut from|if you can.t find it|for a closer copy|lean (?:ground )?(?:pork|beef) ))/i)[0];
   if (IGNORE_RE.test(main.trim())) return [];
-  const optional = OPTIONAL_RE.test(line.trim());
+  const optional = OPTIONAL_RE.test(line.trim()) || /^if the chicken is finely chopped\b/i.test(line.trim());
   const parts = main.split(/\\s+or\\s+|\\s*\/\\s*/i);
   const perPart = parts.map(itemsIn);
   const all = Array.from(new Set(perPart.flat()));
@@ -35,6 +38,28 @@ export function needsForLine(line: string): IngredientNeed[] {
   if (parts.length > 1 && perPart.filter((p) => p.length > 0).length > 1) {
     // Alternatives: one need satisfied by any option.
     return [{ options: all, optional, line }];
+  }
+  // Protein noodles offer alternatives such as protein spaghetti or other noodles.
+  if (all.includes('protein-noodles')) {
+    const noodleIds = new Set(['protein-noodles', 'protein-pasta', 'pasta', 'ramen', 'udon', 'rice-noodles', 'wheat-noodles', 'instant-noodles']);
+    if (all.includes('ramen') && /\bramen\b.*,\s*or\b.*\bprotein noodles\b/i.test(main)) {
+      return [
+        { options: all.filter((id) => noodleIds.has(id)), optional, line },
+        ...all.filter((id) => !noodleIds.has(id)).map((id) => ({ options: [id], optional, line })),
+      ];
+    }
+    if (/^lower-carb .*option/i.test(main)) {
+      return [
+        ...all.filter((id) => id !== 'protein-noodles').map((id) => ({ options: [id], optional, line })),
+        { options: ['protein-noodles'], optional: true, line },
+      ];
+    }
+    if (/^\s*(?:[\d½¼¾⅜⅔⅓./– -]+\s*)?(?:(?:oz|g|grams?|lb|cups?|servings?)\s+)?(?:dry\s+|high-)?protein (?:ramen-style )?noodles\b/i.test(main)) {
+      return [
+        { options: all.filter((id) => noodleIds.has(id)), optional, line },
+        ...all.filter((id) => !noodleIds.has(id)).map((id) => ({ options: [id], optional, line })),
+      ];
+    }
   }
   // Protein pasta is a kind of pasta: don't list both for one line.
   const dedup = all.includes('protein-pasta') ? all.filter((id) => id !== 'pasta') : all;
@@ -53,12 +78,17 @@ export function recipeNeeds(recipe: Recipe): RecipeNeeds {
   const seen = new Set<string>();
   for (const sec of recipe.ingredients) {
     const secOptional = /optional|serve|garnish|topping/i.test(sec.section);
+    const combinedNoodleSection = /^(?:noodles?|soup)\s*(?:and|&)\s*(?:toppings?|bowl)$/i.test(sec.section.trim());
     for (const line of sec.items) {
       for (const need of needsForLine(line)) {
         const key = [...need.options].sort().join('|');
         if (seen.has(key)) continue;
         seen.add(key);
-        (need.optional || secOptional ? optional : required).push(need);
+        const isMainNoodle =
+          combinedNoodleSection &&
+          sec.section.toLowerCase() !== 'soup and bowl' &&
+          need.options.every((id) => ['protein-noodles', 'protein-pasta', 'pasta', 'ramen', 'udon', 'rice-noodles', 'wheat-noodles', 'instant-noodles', 'shirataki'].includes(id));
+        (need.optional || (secOptional && !isMainNoodle) ? optional : required).push(need);
       }
     }
   }

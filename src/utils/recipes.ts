@@ -6,6 +6,7 @@ import recipesExtra2 from '../data/recipes-extra2.json' with { type: 'json' };
 import recipesExtra3 from '../data/recipes-extra3.json' with { type: 'json' };
 import recipesExtra4 from '../data/recipes-extra4.json' with { type: 'json' };
 import recipesExtra5 from '../data/recipes-extra5.json' with { type: 'json' };
+import recipesExtra6 from '../data/recipes-extra6.json' with { type: 'json' };
 
 function mergeRecipesBySlug(...lists: Recipe[][]): Recipe[] {
   const bySlug = new Map<string, Recipe>();
@@ -25,7 +26,8 @@ export const allRecipes = mergeRecipesBySlug(
   recipesExtra2 as Recipe[],
   recipesExtra3 as Recipe[],
   recipesExtra4 as Recipe[],
-  recipesExtra5 as Recipe[]
+  recipesExtra5 as Recipe[],
+  recipesExtra6 as Recipe[]
 );
 
 export function getRecipeBySlug(slug: string): Recipe | undefined {
